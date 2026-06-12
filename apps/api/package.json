@@ -1,0 +1,22 @@
+{
+	"name": "@repo/api",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts"
+		}
+	},
+	"scripts": {
+		"dev": "bun --watch run src/index.ts"
+	},
+	"dependencies": {
+		"hono": "catalog:",
+		"@hono/zod-validator": "catalog:",
+		"zod": "catalog:",
+		"drizzle-orm": "catalog:",
+		"@repo/db": "workspace:*",
+		"@repo/shared": "workspace:*"
+	},
+	"devDependencies": {}
+}
