@@ -16,6 +16,8 @@ bun run setup
 This single command will:
 1. Install all dependencies
 2. Start PostgreSQL in Docker
+3. Generate and run database migrations
+4. Seed the database with sample data
 
 Then start developing:
 
@@ -54,8 +56,10 @@ The database schema (Drizzle) is the single source of truth. Zod validation sche
 
 ## Adding a New Feature
 
+Follow the `tasks` slice as a pattern:
+
 1. **Schema** — Add a table in `packages/db/src/schema/`, export it from `packages/db/src/schema/index.ts`
-2. **Validation** — Derive Zod schemas using `createInsertSchema`/`createSelectSchema` from `drizzle-zod`
+2. **Validation** — Derive Zod schemas in `packages/db/src/validation.ts` using `createInsertSchema`/`createSelectSchema`
 3. **Migration** — Run `bun run db:generate` then `bun run db:migrate`
 4. **API routes** — Create a route file in `apps/api/src/routes/`, chain methods for RPC type inference, mount it in `apps/api/src/index.ts` via `.route()`
 5. **Frontend** — Use the `hc` client (`apps/web/src/client.ts`) with TanStack Query in your components
@@ -64,7 +68,7 @@ The database schema (Drizzle) is the single source of truth. Zod validation sche
 
 | Script | Description |
 |---|---|
-| `bun run setup` | One-shot: install + start DB |
+| `bun run setup` | One-shot: install, start DB, migrate, seed |
 | `bun run dev` | Start API + web + type watcher |
 | `bun run build` | Production build |
 | `bun run typecheck` | Type-check all packages (`tsc -b`) |

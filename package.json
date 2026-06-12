@@ -34,7 +34,7 @@
 		"concurrently": "10.0.3"
 	},
 	"scripts": {
-		"setup": "bun install && docker compose up -d --wait",
+		"setup": "bun install && docker compose up -d --wait && bun run db:migrate && bun run db:seed",
 		"dev": "concurrently --names api,web,tsc --prefix-colors blue,green,yellow \"bun run dev:api\" \"bun run dev:web\" \"bun run dev:tsc\"",
 		"dev:api": "bun --watch run apps/api/src/index.ts",
 		"dev:web": "bun run --filter @repo/web dev",
